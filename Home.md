@@ -122,3 +122,10 @@
 			colIdx = START_COL_IDX_NISENRYO;
     	}
     }
+
+	/** データ開始行（日線量）*/
+	private static final int 	START_ROW_IDX_NISENRYO = 4;
+	/** データ開始列（日線量）*/
+	private static final int 	START_COL_IDX_NISENRYO = 0;
+	/** 毎ページ表示データ明細数（日線量）*/
+	private static final int PAGE_SIZE_NISENRYO = 27;
