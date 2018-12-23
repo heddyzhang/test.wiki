@@ -11,3 +11,24 @@
 					style="height:25px;width:100px" />
 			</div>
 		</div>
+
+    /**
+     * 指定した行内容を空白になる
+     * @param sheet
+     * @param pStartRow
+     * @param pEndRow
+     * @param pPosition
+     */
+    public static void clearRowsContent(XSSFSheet sheet, int pStartRow, int pEndRow) {
+
+		for (int i = pStartRow; i <= pEndRow; i++) {
+			XSSFRow currentRow = sheet.getRow(i);
+
+			Iterator<Cell> cellIterator = currentRow.iterator();
+
+            while (cellIterator.hasNext()) {
+                Cell currentCell = cellIterator.next();
+                currentCell.setCellValue("");
+            }
+		}
+    }
