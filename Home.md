@@ -1,131 +1,108 @@
-		<div style="width:400px;background-color: red;">
-			<div style="">
-				<fieldset style="width: 350px;">
-					<legend>グループ</legend>
-					<p>dddd</p>
-				</fieldset>
-			</div>
-			<div style="width: 150px;margin:5px auto;background-color: #03A9F4;">
-				<html:button property="btnOutput" value="印刷"
-					onclick=""
-					style="height:25px;width:100px" />
-			</div>
-		</div>
+SELECT /*lossCol*/  AS ROW_NAME_ID
+     /*IF lossCol == "LOSS_RUIKEI_HIKIATE"*/
+     , (SELECT A1./*$lossCol*/ FROM SYU_/*IF rirekiFlg == "R"*/R_/*END*/KI_LOSS_TBL A1 WHERE A1.ANKEN_ID = NOW.ANKEN_ID AND A1.RIREKI_ID = /*rirekiId*/ AND A1.DATA_KBN = 'K' AND A1.SYUEKI_YM = /*zenki*/) AS LOSS_B_RUIKEI
+     /*END*/
+     /*IF lossCol != "LOSS_RUIKEI_HIKIATE"*/
+     , (SELECT SUM(A1./*$lossCol*/) FROM SYU_/*IF rirekiFlg == "R"*/R_/*END*/KI_LOSS_TBL A1 WHERE A1.ANKEN_ID = NOW.ANKEN_ID AND A1.RIREKI_ID = /*rirekiId*/ AND A1.DATA_KBN = 'K' AND A1.SYUEKI_YM < /*kiFrom*/) AS LOSS_B_RUIKEI
+     /*END*/
+     , SUM(NOW.LOSS_1)  AS LOSS_1
+     , SUM(NOW.LOSS_2)  AS LOSS_2
+     , SUM(NOW.LOSS_3)  AS LOSS_3
+     , SUM(NOW.LOSS_4)  AS LOSS_4
+     , SUM(NOW.LOSS_5)  AS LOSS_5
+     , SUM(NOW.LOSS_6)  AS LOSS_6
+     , SUM(NOW.LOSS_7)  AS LOSS_7
+     , SUM(NOW.LOSS_8)  AS LOSS_8
+     , SUM(NOW.LOSS_9)  AS LOSS_9
+     , SUM(NOW.LOSS_10) AS LOSS_10
+     , SUM(NOW.LOSS_11) AS LOSS_11
+     , SUM(NOW.LOSS_12) AS LOSS_12
+     , SUM(NOW.LOSS_1Q) AS LOSS_1Q
+     , SUM(NOW.LOSS_2Q) AS LOSS_2Q
+     , SUM(NOW.LOSS_K1) AS LOSS_K1
+     , SUM(NOW.LOSS_3Q) AS LOSS_3Q
+     , SUM(NOW.LOSS_4Q) AS LOSS_4Q
+     , SUM(NOW.LOSS_K2) AS LOSS_K2
+     , SUM(NOW.LOSS_G)  AS LOSS_G
 
-    /**
-     * 指定した行内容を空白になる
-     * @param sheet
-     * @param pStartRow
-     * @param pEndRow
-     * @param pPosition
-     */
-    public static void clearRowsContent(XSSFSheet sheet, int pStartRow, int pEndRow) {
+     , (  NVL((SELECT A1./*$lossCol*/ FROM SYU_/*IF rirekiFlg == "R"*/R_/*END*/KI_LOSS_TBL A1 WHERE A1.ANKEN_ID = NOW.ANKEN_ID AND A1.RIREKI_ID = /*rirekiId*/ AND A1.DATA_KBN = 'M' AND A1.SYUEKI_YM = /*tmYm*/), 0)
+       - (SELECT A1./*$lossCol*/ FROM SYU_/*IF rirekiFlg == "R"*/R_/*END*/KI_LOSS_TBL A1 WHERE A1.ANKEN_ID = NOW.ANKEN_ID AND A1.RIREKI_ID = /*rirekiId*/ AND A1.DATA_KBN = 'J' AND A1.SYUEKI_YM = /*tmYm*/)
+       )
+       AS LOSS_TM
 
-		for (int i = pStartRow; i <= pEndRow; i++) {
-			XSSFRow currentRow = sheet.getRow(i);
+     /*IF zenkaiRirekiId != null*/
+     , NVL(SUM(NOW.LOSS_K1), 0) - SUM(BEF.LOSS_K1) AS LOSS_K1_DIFF
+     , NVL(SUM(NOW.LOSS_K2), 0) - SUM(BEF.LOSS_K2) AS LOSS_K2_DIFF
+     , NVL(SUM(NOW.LOSS_G), 0) - SUM(BEF.LOSS_G)   AS LOSS_G_DIFF
+     , NVL(SUM(NOW.LOSS_1Q), 0) - SUM(BEF.LOSS_1Q) AS LOSS_1Q_DIFF
+     , NVL(SUM(NOW.LOSS_2Q), 0) - SUM(BEF.LOSS_2Q) AS LOSS_2Q_DIFF
+     , NVL(SUM(NOW.LOSS_3Q), 0) - SUM(BEF.LOSS_3Q) AS LOSS_3Q_DIFF
+     , NVL(SUM(NOW.LOSS_4Q), 0) - SUM(BEF.LOSS_4Q) AS LOSS_4Q_DIFF
+     /*END*/
 
-			Iterator<Cell> cellIterator = currentRow.iterator();
+  FROM (SELECT A.ANKEN_ID
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanA*/ THEN A./*$lossCol*/ END) AS LOSS_1
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanB*/ THEN A./*$lossCol*/ END) AS LOSS_2
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanC*/ THEN A./*$lossCol*/ END) AS LOSS_3
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanD*/ THEN A./*$lossCol*/ END) AS LOSS_4
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanE*/ THEN A./*$lossCol*/ END) AS LOSS_5
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanF*/ THEN A./*$lossCol*/ END) AS LOSS_6
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanG*/ THEN A./*$lossCol*/ END) AS LOSS_7
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanH*/ THEN A./*$lossCol*/ END) AS LOSS_8
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanI*/ THEN A./*$lossCol*/ END) AS LOSS_9
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanJ*/ THEN A./*$lossCol*/ END) AS LOSS_10
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanK*/ THEN A./*$lossCol*/ END) AS LOSS_11
+             , SUM(CASE WHEN A.SYUEKI_YM = /*kikanL*/ THEN A./*$lossCol*/ END) AS LOSS_12
+             , SUM(CASE WHEN A.DATA_KBN = 'Q' AND A.SYUEKI_YM = /*Q1*/ THEN A./*$lossCol*/ END) AS LOSS_1Q
+             , SUM(CASE WHEN A.DATA_KBN = 'Q' AND A.SYUEKI_YM = /*Q2*/ THEN A./*$lossCol*/ END) AS LOSS_2Q
+             , SUM(CASE WHEN A.DATA_KBN = 'K' AND A.SYUEKI_YM = /*kiFrom*/ THEN A./*$lossCol*/ END) AS LOSS_K1
+             , SUM(CASE WHEN A.DATA_KBN = 'Q' AND A.SYUEKI_YM = /*Q3*/ THEN A./*$lossCol*/ END) AS LOSS_3Q
+             , SUM(CASE WHEN A.DATA_KBN = 'Q' AND A.SYUEKI_YM = /*Q4*/ THEN A./*$lossCol*/ END) AS LOSS_4Q
+             , SUM(CASE WHEN A.DATA_KBN = 'K' AND A.SYUEKI_YM = /*kiTo*/ THEN A./*$lossCol*/ END) AS LOSS_K2
+             , SUM(CASE WHEN A.DATA_KBN = 'G' THEN A./*$lossCol*/ END) AS LOSS_G
 
-            while (cellIterator.hasNext()) {
-                Cell currentCell = cellIterator.next();
-                currentCell.setCellValue("");
-            }
-		}
-    }
+          FROM SYU_/*IF rirekiFlg == "R"*/R_/*END*/KI_LOSS_TBL A
+         WHERE A.ANKEN_ID = /*ankenId*/
+           AND A.RIREKI_ID = /*rirekiId*/
+           AND (
+                 (   A.DATA_KBN IN ('J', 'M')
+                 AND A.SYUEKI_YM BETWEEN /*kikanA*/ AND /*kikanL*/
+                 AND (  A.DATA_KBN = 'J' AND A.SYUEKI_YM < /*nowkanjoYM*/
+                     OR A.DATA_KBN = 'M' AND A.SYUEKI_YM >= /*nowkanjoYM*/
+                     )
+                 )
+                 OR
+                 (A.DATA_KBN = 'G')
+                 OR
+                 (A.DATA_KBN = 'K' AND A.SYUEKI_YM IN (/*kiFrom*/, /*kiTo*/))
+                 OR
+                 (A.DATA_KBN = 'Q' AND A.SYUEKI_YM IN (/*Q1*/, /*Q2*/, /*Q3*/, /*Q4*/))
+               )
+        GROUP BY A.ANKEN_ID
+       ) NOW
 
-    private void outputNiSenryo(List<K040KenshinListItem> k040NiSenryoList, XSSFSheet sheet) throws Exception {
+      /*IF zenkaiRirekiId != null*/
+        LEFT OUTER JOIN
+      (SELECT B.ANKEN_ID
+            , SUM(CASE WHEN B.DATA_KBN = 'K' AND SYUEKI_YM = /*kiFrom*/ THEN B./*$lossCol*/ END) AS LOSS_K1
+            , SUM(CASE WHEN B.DATA_KBN = 'K' AND SYUEKI_YM = /*kiTo*/ THEN B./*$lossCol*/ END) AS LOSS_K2
+            , SUM(CASE WHEN B.DATA_KBN = 'G' THEN B./*$lossCol*/ END) AS LOSS_G
+            , SUM(CASE WHEN B.DATA_KBN = 'Q' AND SYUEKI_YM = /*Q1*/ THEN B./*$lossCol*/ END) AS LOSS_1Q
+            , SUM(CASE WHEN B.DATA_KBN = 'Q' AND SYUEKI_YM = /*Q2*/ THEN B./*$lossCol*/ END) AS LOSS_2Q
+            , SUM(CASE WHEN B.DATA_KBN = 'Q' AND SYUEKI_YM = /*Q3*/ THEN B./*$lossCol*/ END) AS LOSS_3Q
+            , SUM(CASE WHEN B.DATA_KBN = 'Q' AND SYUEKI_YM = /*Q4*/ THEN B./*$lossCol*/ END) AS LOSS_4Q
+         FROM SYU_R_KI_LOSS_TBL B
+        WHERE ANKEN_ID = /*ankenId*/
+          AND RIREKI_ID = /*zenkaiRirekiId*/
+          AND (
+                 (B.DATA_KBN = 'G')
+                 OR
+                 (B.DATA_KBN = 'K' AND B.SYUEKI_YM IN (/*kiFrom*/, /*kiTo*/))
+                 OR
+                 (B.DATA_KBN = 'Q' AND B.SYUEKI_YM IN (/*Q1*/, /*Q2*/, /*Q3*/, /*Q4*/))
+              )
+       GROUP BY B.ANKEN_ID
+      ) BEF ON NOW.ANKEN_ID = BEF.ANKEN_ID
+     /*END*/
 
-    	// 変数の初期化
-		int rowIdx = 0;
-		int colIdx = 0;
-		String compareKey = "";
-		LibXSSFWorkbook libWorkbook = new LibXSSFWorkbook();
-
-		// データ開始行
-		rowIdx = START_ROW_IDX_NISENRYO;
-		// データ開始列
-//		colIdx = START_COL_IDX_NISENRYO;
-
-		// TODO
-		if (k040NiSenryoList.size() > 0) {
-			// TODO
-	    	compareKey = k040NiSenryoList.get(0).fullname + k040NiSenryoList.get(0).kosinName;
-		}
-
-    	// 同一の入力者と対象者のデータ件数
-    	int dataCnt = 0;
-
-    	for (K040KenshinListItem k040NiSenryo : k040NiSenryoList) {
-
-    		// 出力件数を累加
-    		dataCnt++;
-    		// 入力者毎と対象者毎
-    		// TODO
-    		String currentKey = k040NiSenryo.fullname + k040NiSenryo.kosinName;
-    		// 入力者もしくは対象者が変わる場合
-    		if (!compareKey.equals(currentKey)) {
-    			// 項目タイトルごとコピー
-				copyRows(sheet, START_ROW_IDX_NISENRYO, START_ROW_IDX_NISENRYO + 2 + PAGE_SIZE_NISENRYO,
-						rowIdx);
-				// TODO 明細行内容をクリア
-				clearRowsContent(sheet, rowIdx + 3, rowIdx + 2 + PAGE_SIZE_NISENRYO);
-				// 改ページ印刷を設定
-				sheet.setRowBreak(rowIdx - 1);
-    			// 出力件数を初期化
-				dataCnt = 1;
-				// 比較用の文字列を更新
-				compareKey = currentKey;
-    		}
-
-    		// 同一の入力者と対象者の場合、且つ出力件数が毎ページの最大表示数を超える場合
-    		if (dataCnt > 27) {
-    			// 明細行タイトルごとコピー
-				copyRows(sheet, START_ROW_IDX_NISENRYO + 2 , START_ROW_IDX_NISENRYO + 2 + PAGE_SIZE_NISENRYO,
-						rowIdx);
-				// TODO 明細行内容をクリア
-				clearRowsContent(sheet, rowIdx + 1, rowIdx + PAGE_SIZE_NISENRYO);
-				// 改ページ印刷を設定
-				sheet.setRowBreak(rowIdx - 1);
-
-    			// 改ページの出力開始行へ行く
-				rowIdx = rowIdx + 1;
-    		}
-
-    		// 入力者毎と対象者毎の一番目のデータの場合
-    		if (dataCnt == 1) {
-    			// 項目タイトルの出力行へ行く
-				rowIdx = rowIdx + 1;
-
-    			// 管理番号（中登）
-    			libWorkbook.setCellValue(sheet, rowIdx, colIdx++, k040NiSenryo.chutoNo);
-    			// 氏名
-    			libWorkbook.setCellValue(sheet, rowIdx, colIdx++, k040NiSenryo.fullname);
-    			// TODO
-
-        		// 明細出力の開始行へ行く
-        		rowIdx = rowIdx + 2;
-
-        		// 次の出力開始列を初期化
-    			colIdx = START_COL_IDX_NISENRYO;
-    		}
-
-    		// 明細行を出力
-			// 実施年月
-			libWorkbook.setCellValue(sheet, rowIdx, colIdx++, k040NiSenryo.chutoNo);
-			// 日付
-			libWorkbook.setCellValue(sheet, rowIdx, colIdx++, k040NiSenryo.chutoNo);
-			// TODO
-
-			// 次の出力行へ行く
-			rowIdx++;
-    		// 次の出力開始列を初期化
-			colIdx = START_COL_IDX_NISENRYO;
-    	}
-    }
-
-	/** データ開始行（日線量）*/
-	private static final int 	START_ROW_IDX_NISENRYO = 4;
-	/** データ開始列（日線量）*/
-	private static final int 	START_COL_IDX_NISENRYO = 0;
-	/** 毎ページ表示データ明細数（日線量）*/
-	private static final int PAGE_SIZE_NISENRYO = 27;
+GROUP BY NOW.ANKEN_ID
