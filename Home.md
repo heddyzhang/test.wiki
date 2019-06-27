@@ -3,3 +3,6 @@ https://www.oracle.com/technetwork/developer-tools/eclipse/downloads/oepe-archiv
 https://blog.csdn.net/mavs41/article/details/23059847
 https://www.oracle.com/webfolder/technetwork/cn/obe/11gr2_db_prod/appdev/sqldev/plsql_debug/plsql_debug_otn.htm?print=preview
 
+
+https://www.vector.co.jp/download/file/winnt/business/fh714455.html
+
