@@ -18,15 +18,15 @@ proj_org_list.PROD_ORG_ID = product_org_list.ORG_ID
 ●proj_org_listとcost_center_list
 proj_org_list.CC_ORG_ID = cost_center_list.ORG_ID
 
+FY
+projectのcons_start_dateの月 ～cons_end_dateの月 + 1在fy年内
+例：FY19
+cons_end_dateは2019/05/12 検索できる
 
 検索時,ｍust
 cost_center_list.org_start_date
 proj_org_list.START_DATE
 PRODUCT_ORG_LIST.org_start_date
 
-select p.* from project_list p, cost_center_list cc, proj_org_list PJORG, product_org_list PRD_ORG
-where p.PROJ_CODE = PJORG.PROJ_CODE
-and PJORG.PROD_ORG_ID = PRD_ORG.ORG_ID
-and PJORG.CC_ORG_ID = cc.org_id
-and  p.PROJ_CODE= ''
+
 
