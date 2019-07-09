@@ -4,29 +4,7 @@ https://blog.csdn.net/mavs41/article/details/23059847
 https://www.oracle.com/webfolder/technetwork/cn/obe/11gr2_db_prod/appdev/sqldev/plsql_debug/plsql_debug_otn.htm?print=preview
 
 
-業務知識
-テーブルの関連条件
-●project_listとproj_org_list
-project_list.PROJ_CODE = proj_org_list.PROJ_CODE
-●project_listとcontract_list
-project_list.contract_id =  contract_list.contract_id
-●project_listとproj_oppo_bunrui_list
-project_list.bunrui_code =  proj_oppo_bunrui_list.bunrui_code
 
-●proj_org_listとproduct_org_list
-proj_org_list.PROD_ORG_ID = product_org_list.ORG_ID
-●proj_org_listとcost_center_list
-proj_org_list.CC_ORG_ID = cost_center_list.ORG_ID
-
-FY
-projectのcons_start_dateの月 ～cons_end_dateの月 + 1在fy年内
-例：FY19
-cons_end_dateは2019/05/12 検索できる
-
-検索時,ｍust
-cost_center_list.org_start_date
-proj_org_list.START_DATE
-PRODUCT_ORG_LIST.org_start_date
 
 
 
